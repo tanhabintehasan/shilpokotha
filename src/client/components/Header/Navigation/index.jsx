@@ -19,22 +19,22 @@ const Navigation = () => {
       {" "}
       <nav className="py-4 bg-[#B89B7A] relative z-[999]">
         {" "}
-        <div className="container flex items-center justify-end gap-3 ">
+        <div className="container flex items-center justify-end gap-3 max-md:!w-full max-md:!px-2">
           {" "}
-          <div className="col-1 w-[23%]">
+          <div className="col-1 w-auto lg:w-[23%] shrink-0">
             {" "}
             <Button
-              className="!text-black gap-1 w-full !normal-case"
+              className="!text-black gap-1 w-full !normal-case !whitespace-nowrap"
               onClick={openCetagorypanel}
             >
               {" "}
               <RiMenuLine className="text-[16px]" />{" "}
-              <p className="text-[14px] font-400"> Shop By Cetagoris</p>{" "}
+              <p className="text-[14px] font-400"> Shop by categories</p>{" "}
               <LiaAngleDoubleDownSolid className="text-[16px]" />{" "}
             </Button>{" "}
           </div>
-          <div className="col-2 w-[60%]">
-            <ul className="flex items-center gap-1">
+          <div className="col-2 min-w-0 flex-1 lg:w-[60%]">
+            <ul className="flex items-center gap-1 max-md:overflow-x-auto max-md:whitespace-nowrap">
               <li className="list-none">
                 <Button className="!px-[7px] !py-[5px]">
                   <Link
@@ -57,7 +57,7 @@ const Navigation = () => {
                   </Link>
                 </Button>
 
-                <div className="submenu absolute top-[100%] left-0 min-w-[160px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <div className="submenu absolute top-[100%] left-0 min-w-[160px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 z-50">
                   <ul>
                     <li className="list-none w-full">
                       <Link to="/products/traditional" className="w-full block">
@@ -102,7 +102,7 @@ const Navigation = () => {
                   </Link>
                 </Button>
 
-                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 z-50">
                   <ul>
                     <li className="list-none w-full">
                       <Link to="/products/hand-bags">
@@ -147,10 +147,10 @@ const Navigation = () => {
                   </Link>
                 </Button>
 
-                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 z-50">
                   <ul>
                     <li className="list-none w-full">
-                      <Link to="/footwear/traditional">
+                      <Link to="/category/footwear/traditional">
                         <Button className="!text-[13px] !text-black !normal-case font-[400] w-full !text-left !justify-start">
                           Traditional Footwear
                         </Button>
@@ -199,7 +199,7 @@ const Navigation = () => {
                   </Link>
                 </Button>
 
-                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 z-50">
                   <ul>
                     <li className="list-none w-full">
                       <Link to="/products/multani-mati">
@@ -244,7 +244,7 @@ const Navigation = () => {
                   </Link>
                 </Button>
 
-                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 z-50">
                   <ul>
                     <li className="list-none w-full">
                       <Link to="/products/gold">
@@ -289,7 +289,7 @@ const Navigation = () => {
                   </Link>
                 </Button>
 
-                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 z-50">
                   <ul>
                     <li className="list-none w-full">
                       <Link to="/products/herbal-oils">
@@ -334,7 +334,7 @@ const Navigation = () => {
                   </Link>
                 </Button>
 
-                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <div className="submenu absolute top-[100%] left-0 min-w-[180px] bg-[#B89B7A] shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 z-50">
                   <ul>
                     <li className="list-none w-full">
                       <Link to="/products/bamboo-cane">
@@ -376,10 +376,10 @@ const Navigation = () => {
               </li>
             </ul>
           </div>
-          <div className="col-3 w-[17%]">
+          <div className="col-3 w-[17%] hidden xl:block">
             <p className="text-[14px] font-400 flex items-center gap-1">
               <MdRocketLaunch className="text-[16px]" />
-              Free Intertional Delivery
+              International collection
             </p>
           </div>
         </div>

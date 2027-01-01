@@ -1,11 +1,5 @@
-import axios from 'axios';
-
-// আপনার লাইভ ব্যাকএন্ড ইউআরএল এখানে একবারই সেট করুন
-const BASE_URL = "https://shilpokotha-backend-8o4q410ae-tanhabintehasans-projects.vercel.app";
-
-const axiosInstance = axios.create({
-    baseURL: BASE_URL,
-    withCredentials: true // যদি কুকি বা সেশন ব্যবহার করেন
-});
-
+import axios from "axios";
+// Live services are intentionally disabled in the storefront preview.
+// The secured backend can be enabled separately using VITE_BACKEND_URL.
+const axiosInstance = axios.create({baseURL: import.meta.env.VITE_BACKEND_URL || "",timeout: 8000, withCredentials: false});
 export default axiosInstance;

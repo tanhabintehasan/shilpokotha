@@ -15,7 +15,7 @@ const SecondBanner = () => {
       <div className="flex flex-col md:flex-row gap-4 h-auto md:h-[300px]">
         
         {/* LEFT SIDE: BEAUTY SECTION */}
-        <div className="relative flex-1 group overflow-hidden rounded-sm border-[3px] border-[#006a4e] shadow-md">
+        <div className="relative flex-1 min-h-[200px] group overflow-hidden rounded-sm border-[3px] border-[#006a4e] shadow-md">
           <img
             src="/Beautybanner.jpg"
             alt="Natural Beauty"
@@ -37,7 +37,7 @@ const SecondBanner = () => {
         </div>
 
         {/* RIGHT SIDE: WELLNESS SECTION */}
-        <div className="relative flex-1 group overflow-hidden rounded-sm border-[3px] border-[#006a4e] shadow-md">
+        <div className="relative flex-1 min-h-[200px] group overflow-hidden rounded-sm border-[3px] border-[#006a4e] shadow-md">
           <img
             src="/Wellnessbanner.jpg"
             alt="Pure Wellness"

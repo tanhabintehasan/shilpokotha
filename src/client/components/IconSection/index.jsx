@@ -1,40 +1,46 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Truck, RotateCcw, Wallet, Gift, Headphones } from "lucide-react";
 
 const IconSection = () => {
   const features = [
     {
       icon: <Truck size={32} />,
-      title: "Free Shipping",
-      description: "For all Orders Over $100",
+      title: "Delivery",
+      description: "Delivery details coming soon",
+      to: "/shipping-returns",
     },
     {
       icon: <RotateCcw size={32} />,
-      title: "30 Days Returns",
-      description: "For an Exchange Product",
+      title: "Returns",
+      description: "Return policy information",
+      to: "/shipping-returns",
     },
     {
       icon: <Wallet size={32} />,
-      title: "Secured Payment",
-      description: "Payment Cards Accepted",
+      title: "Checkout Preview",
+      description: "No payments collected",
+      to: "/checkout",
     },
     {
       icon: <Gift size={32} />,
-      title: "Special Gifts",
-      description: "Our First Product Order",
+      title: "Handcrafted Collections",
+      description: "Discover our heritage",
+      to: "/shop",
     },
     {
       icon: <Headphones size={32} />,
-      title: "Support 24/7",
-      description: "Contact us Anytime",
+      title: "Help Centre",
+      description: "Shopping information",
+      to: "/help-center",
     },
   ];
 
   return (
-    <div className="bg-[#e1dcd3] py-16 px-24">
+    <div className="bg-[#e1dcd3] py-16 px-6 md:px-24">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
         {features.map((item, index) => (
-          <div
+          <Link to={item.to}
             key={index}
             className="group flex flex-col items-center text-center cursor-pointer transition-all duration-300"
           >
@@ -53,7 +59,7 @@ const IconSection = () => {
 
             {/* Subtle border indicator using your secondary color */}
             <div className="mt-4 w-0 group-hover:w-12 border-b-2 border-[#006a4e] transition-all duration-500"></div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
@@ -61,3 +67,4 @@ const IconSection = () => {
 };
 
 export default IconSection;
+

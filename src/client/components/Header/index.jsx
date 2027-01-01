@@ -1,10 +1,11 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Search from "../Search";
 import Navigation from "./Navigation";
 import { Button, Badge, IconButton, styled } from "@mui/material";
 import { MdOutlineShoppingCart } from "react-icons/md";
-import { FaHeart, FaRegUser } from "react-icons/fa"; 
+import { FaHeart } from "react-icons/fa";
+import { GitCompareArrows } from "lucide-react"; 
 
 import CartBar from "../CartBar";
 import WishBar from "../WishBar";
@@ -26,9 +27,9 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
 }));
 
 const Header = () => {
-  const navigate = useNavigate();
+
   
-  const { wishlistItems, setIsWishOpen } = useShop();
+  const { wishlistItems, setIsWishOpen, compareIds } = useShop();
   const { cartItems, setIsCartOpen } = useCart();
 
   // --- CRASH PREVENTION GATE ---
@@ -36,21 +37,13 @@ const Header = () => {
   const safeWishlist = Array.isArray(wishlistItems) ? wishlistItems : [];
   const safeCart = Array.isArray(cartItems) ? cartItems : [];
 
-  const userInfo = JSON.parse(localStorage.getItem("userInfo") || "null");
-
-  const handleLogout = () => {
-    localStorage.removeItem("userInfo");
-    navigate("/login");
-    window.location.reload(); 
-  };
-
   return (
     <header className="bg-white sticky top-0 z-[1000] shadow-sm">
       {/* Top Strip */}
       <div className="top-strip bg-[#F0EDE5] py-2 border-y border-[#B89B7A]">
         <div className="container mx-auto px-4 flex justify-between items-center">
           <p className="text-[11px] md:text-[13px] font-medium text-gray-600">
-            Get Up to 50% off new styles
+            Explore our seasonal handcrafted collection
           </p>
           <ul className="flex gap-4 text-[11px] md:text-[13px] font-medium text-gray-600">
             <li><Link to="/order-tracking" className="hover:text-black">Order Tracking</Link></li>
@@ -66,9 +59,9 @@ const Header = () => {
         <div className="container mx-auto px-4 flex items-center justify-between h-full">
           
           {/* Logo */}
-          <div className="w-[20%]">
+          <div className="w-[23%] md:w-[20%]">
             <Link to="/">
-              <img src="/logo.png" className="h-[50px] md:h-[70px] object-contain" alt="Logo" />
+              <img src="/logo.png" className="h-[50px] md:h-[70px] object-contain" alt="Shilpokotha Logo" />
             </Link>
           </div>
 
@@ -78,28 +71,13 @@ const Header = () => {
           </div>
 
           {/* Actions */}
-          <div className="w-[35%] flex justify-end items-center gap-1 md:gap-3">
+          <div className="w-auto md:w-[35%] flex justify-end items-center gap-1 md:gap-3">
             
-            {userInfo ? (
-              <Button 
-                onClick={handleLogout} 
-                className="!bg-[#691414] !text-white !text-[12px] !px-4 !py-1.5 !rounded-full !normal-case hover:!bg-black transition-all"
-              >
-                Logout
-              </Button>
-            ) : (
-              <Button 
-                component={Link} 
-                to="/login" 
-                className="!bg-[#EADDCA] !text-black !text-[12px] !px-4 !py-1.5 !rounded-full !normal-case hover:!bg-[#d8c8b4] transition-all"
-              >
-                Sign In
-              </Button>
-            )}
+            <Button component={Link} to="/login" className="!bg-[#EADDCA] !text-black !text-[12px] !px-3 !py-1.5 !rounded-md !normal-case hover:!bg-[#d8c8b4]">Sign In</Button>
 
             <div className="flex items-center ml-2 border-l pl-2 border-gray-200">
               {/* Wishlist Icon */}
-              <IconButton onClick={() => setIsWishOpen(true)} className="hover:bg-gray-50">
+              <IconButton aria-label="Wishlist" onClick={() => setIsWishOpen(true)} className="hover:bg-gray-50">
                 <StyledBadge badgeContent={safeWishlist.length}>
                   <FaHeart 
                     size={20} 
@@ -109,21 +87,22 @@ const Header = () => {
               </IconButton>
 
               {/* Cart Icon */}
-              <IconButton onClick={() => setIsCartOpen(true)} className="hover:bg-gray-50">
-                <StyledBadge badgeContent={safeCart.length}>
+              <IconButton aria-label="Shopping cart" onClick={() => setIsCartOpen(true)} className="hover:bg-gray-50">
+                <StyledBadge badgeContent={safeCart.reduce((sum, item) => sum + item.qty, 0)}>
                   <MdOutlineShoppingCart size={24} className="text-gray-700" />
                 </StyledBadge>
               </IconButton>
 
               {/* User Account */}
-              <IconButton component={Link} to="/myaccount" className="hover:bg-gray-50">
-                <FaRegUser size={18} className="text-gray-700" />
+              <IconButton component={Link} to="/compare" aria-label="Compare products" className="hover:bg-gray-50">
+                <StyledBadge badgeContent={compareIds.length}><GitCompareArrows size={20} className="text-gray-700" /></StyledBadge>
               </IconButton>
             </div>
           </div>
         </div>
       </div>
 
+      <div className="md:hidden px-4 pb-3"><Search /></div>
       {/* Global Drawers */}
       <CartBar />
       <WishBar />

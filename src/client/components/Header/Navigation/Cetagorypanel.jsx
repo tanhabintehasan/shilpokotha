@@ -57,7 +57,7 @@ const Cetagorypanel = ({ isOpenCatPanel, setIsOpenCatPanel }) => {
               <li key={idx} className="list-none border-b border-gray-200 last:border-0">
                 <div className="flex items-center justify-between w-full">
                   <Link 
-                    to={cat.link} 
+                    to={`/category${cat.link}`} 
                     onClick={toggleDrawer(false)}
                     className="flex-1 py-3 text-[14px] font-medium text-gray-800 hover:text-[#631212] transition-colors"
                   >
@@ -82,7 +82,7 @@ const Cetagorypanel = ({ isOpenCatPanel, setIsOpenCatPanel }) => {
                     {cat.submenu.map((item, subIdx) => (
                       <li key={subIdx} className="list-none">
                         <Link
-                          to={`${cat.link}/${item.toLowerCase().replace(/\s+/g, '-')}`}
+                          to={`/category${cat.link}/${item.toLowerCase().replace(/\s+/g, '-')}`}
                           onClick={toggleDrawer(false)}
                           className="block w-full px-6 py-2 text-[13px] text-gray-600 hover:text-[#631212] hover:translate-x-2 transition-all border-l-2 border-transparent hover:border-[#631212]"
                         >

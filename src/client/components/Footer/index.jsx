@@ -1,23 +1,9 @@
 import React from "react";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaTwitter,
-  FaMapMarkerAlt,
-  FaPhoneAlt,
-  FaEnvelope,
-  FaArrowUp,
-} from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { FaArrowUp } from "react-icons/fa";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-
-  // Social Media Configuration
-  const socialLinks = [
-    { Icon: FaFacebookF, url: "https://facebook.com", label: "Facebook" },
-    { Icon: FaInstagram, url: "https://instagram.com", label: "Instagram" },
-    { Icon: FaTwitter, url: "https://twitter.com", label: "Twitter" },
-  ];
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -66,19 +52,10 @@ const Footer = () => {
             </span>
           </p>
 
-          <div className="flex gap-4 mt-8">
-            {socialLinks.map(({ Icon, url, label }, idx) => (
-              <a
-                key={idx}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 rounded-full text-white hover:bg-[#ea304c] hover:border-[#ea304c] hover:-translate-y-1 transition-all duration-300"
-                aria-label={label}
-              >
-                <Icon size={16} />
-              </a>
-            ))}
+          <div className="flex flex-wrap gap-4 mt-8 text-sm text-gray-300">
+            <Link to="/about" className="hover:text-white">About us</Link>
+            <Link to="/blog" className="hover:text-white">Our journal</Link>
+            <Link to="/shop" className="hover:text-white">Shop</Link>
           </div>
         </div>
 
@@ -87,44 +64,17 @@ const Footer = () => {
           <h4 className="text-white font-bold tracking-widest uppercase text-xs mb-8 border-b-2 border-[#ea304c] pb-2">
             Get in Touch
           </h4>
-          <ul className="space-y-6 text-gray-300 text-sm">
-            <li className="flex items-start gap-4 group cursor-default">
-              <FaMapMarkerAlt className="text-[#ea304c] mt-1 group-hover:scale-110 transition-transform" />
-              <span className="group-hover:text-white transition-colors">
-                Ashulia, Savar, Dhaka, <br />
-                Bangladesh
-              </span>
-            </li>
-            <li className="flex items-center gap-4 group cursor-default">
-              <FaPhoneAlt className="text-[#ea304c] group-hover:scale-110 transition-transform" />
-              <a href="tel:+8801700000000" className="group-hover:text-white transition-colors">
-                +880 1XXX-XXXXXX
-              </a>
-            </li>
-            <li className="flex items-center gap-4 group cursor-default">
-              <FaEnvelope className="text-[#ea304c] group-hover:scale-110 transition-transform" />
-              <a href="mailto:info@shilpokotha.com" className="group-hover:text-white transition-colors">
-                info@shilpokotha.com
-              </a>
-            </li>
+          <ul className="space-y-4 text-gray-300 text-sm">
+            <li><Link to="/help-center" className="hover:text-white">Help centre</Link></li>
+            <li><Link to="/order-tracking" className="hover:text-white">Order tracking</Link></li>
+            <li><Link to="/shipping-returns" className="hover:text-white">Shipping & returns</Link></li>
+            <li><Link to="/contact" className="hover:text-white">Contact information</Link></li>
           </ul>
         </div>
-
-        {/* --- COLUMN 3: MAP --- */}
-        <div className="w-full h-56 rounded-2xl overflow-hidden shadow-2xl border border-white/10 relative group">
-          <iframe
-            title="Shilpokotha Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58371.32832537242!2d90.287895!3d23.882835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c09f3e430311%3A0x89e87515b130a08!2sSavar!5e0!3m2!1sen!2sbd!4v1700000000000"
-            width="100%"
-            height="100%"
-            style={{
-              border: 0,
-              filter: "grayscale(1) invert(0.9) contrast(1.2)",
-            }}
-            allowFullScreen=""
-            loading="lazy"
-          ></iframe>
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors pointer-events-none" />
+        <div className="flex flex-col items-center md:items-start">
+          <h4 className="text-white font-bold tracking-widest uppercase text-xs mb-8 border-b-2 border-[#ea304c] pb-2">Store information</h4>
+          <p className="text-gray-400 text-sm mb-5">Browse the collection and test checkout. Live ordering is not connected yet.</p>
+          <div className="flex gap-4 text-gray-300 text-sm"><Link to="/privacy">Privacy</Link><Link to="/terms">Store terms</Link></div>
         </div>
       </div>
 

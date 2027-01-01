@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React from "react";
+import { articles } from "../../../store/catalog";
+
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import { useNavigate } from "react-router-dom";
-import axiosInstance from '../../../utils/axiosInstance';
+import { Link } from "react-router-dom";
+
 
 // Swiper Styles
 import "swiper/css";
@@ -11,52 +12,8 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 const BlogItem = () => {
-  const navigate = useNavigate();
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const BACKEND_URL = "";
 
-  // --- IMAGE LOGIC (Standardized) ---
-  const getImageUrl = (path) => {
-    if (!path) return "https://placehold.co/600x400?text=No+Image";
-    if (path.startsWith("http")) return path;
-
-    if (path.includes("uploads/")) {
-      const cleanPath = path.startsWith("/") ? path : `/${path}`;
-      return `${BACKEND_URL}${cleanPath}`;
-    }
-
-    const fileName = path.startsWith("/") ? path.slice(1) : path;
-    return `${BACKEND_URL}/uploads/${fileName}`;
-  };
-
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        setLoading(true);
-        const res = await axiosInstance.get(`${BACKEND_URL}/api/products?designType=blog`);
-        
-        // Defensive data check
-        const data = Array.isArray(res.data) 
-          ? res.data 
-          : (res.data?.products || []);
-          
-        setBlogs(data);
-      } catch (err) {
-        console.error("Error fetching blogs:", err);
-        setBlogs([]); // Reset to empty array on error
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchBlogs();
-  }, []);
-
-  if (loading) return <div className="py-20 text-center">Loading Tradition...</div>;
-  
-  // If no blogs, don't render the section at all
-  if (!Array.isArray(blogs) || blogs.length === 0) return null;
-
+  const blogs = articles.map(article => ({ ...article, _id: article.id, description: article.intro }));
   return (
     <section className="w-full max-w-[1200px] mx-auto px-4 py-16">
       {/* Header Section */}
@@ -88,15 +45,15 @@ const BlogItem = () => {
       >
         {/* SAFE MAP: Added check for array and optional chaining */}
         {Array.isArray(blogs) && blogs.map((blog) => (
-          <SwiperSlide key={blog?._id || Math.random()}>
-            <div
+          <SwiperSlide key={blog._id}>
+            <Link to={`/blog/${blog._id}`}
               className="bg-white group cursor-pointer border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 rounded-lg overflow-hidden flex flex-col h-full"
-              onClick={() => blog?._id && navigate(`/blog/${blog._id}`)}
+
             >
               {/* Image Container */}
               <div className="relative h-[240px] w-full overflow-hidden bg-gray-100">
                 <img
-                  src={getImageUrl(blog?.imageURL)}
+                  src={blog.imageURL}
                   alt={blog?.name || "Blog Post"}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   onError={(e) => {
@@ -133,12 +90,12 @@ const BlogItem = () => {
                   </svg>
                 </div>
               </div>
-            </div>
+            </Link>
           </SwiperSlide>
         ))}
       </Swiper>
 
-      <style jsx>{`
+      <style>{`
         .blog-swiper .swiper-button-next,
         .blog-swiper .swiper-button-prev {
           color: #006a4e;
