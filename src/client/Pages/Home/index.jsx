@@ -114,7 +114,7 @@ const Home = () => {
           <h2 className="text-[24px] font-[700] text-gray-800 border-l-4 border-[#7a3e2d] pl-4 mb-6">
             Craft and Heritage
           </h2>
-          <ProductsSlider data={products} />
+          <ProductsSlider data={products.filter(p=>p.illustration).slice(0,12)} />
         </div>
         <div className="mt-12">
             <SecondBanner />
@@ -126,7 +126,7 @@ const Home = () => {
           <h2 className="text-[24px] font-[700] text-gray-800 border-l-4 border-[#7a3e2d] pl-4 mb-6">
             Best Selling
           </h2>
-          <ProductsSlider data={products} />
+          <ProductsSlider data={products.filter(p=>p.category==="fashion").slice(0,8)} />
         </div>
       </section>
 

@@ -1,18 +1,20 @@
 import { getProduct } from "./catalog";
 import { itemId } from "./localState";
 
+const validSize = (p, size) => (p.sizes || ["Standard"]).includes(size) ? size : (p.sizes?.[0] || "Standard");
 const clampQuantity = n => Math.min(99, Math.max(1, Math.floor(Number(n) || 1)));
 export function restoreCart(saved) {
   if (!Array.isArray(saved)) return [];
   return saved.flatMap(item => {
     const p = getProduct(itemId(item));
     if (!p?.price) return [];
-    return [{productId:p.id,name:p.name,img:p.image,price:p.price,qty:clampQuantity(item.qty),size:String(item.size || "Standard")}];
+    return [{productId:p.id,name:p.name,img:p.image,price:p.price,qty:clampQuantity(item.qty),size:validSize(p,item.size)}];
   });
 }
 export function appendCart(items, product, quantity=1, size="Standard") {
   const p=getProduct(itemId(product));
   if(!p?.price) return items;
+  size=validSize(p,size);
   const qty=clampQuantity(quantity);
   return items.some(i=>i.productId===p.id && i.size===size)
     ? items.map(i=>i.productId===p.id && i.size===size?{...i,qty:clampQuantity(i.qty+qty)}:i)

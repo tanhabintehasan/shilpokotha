@@ -1,0 +1,33 @@
+.sk-gallery{width:100%;min-width:0;display:grid;gap:12px;text-align:center}
+.sk-gallery-frame{position:relative;overflow:hidden;border-radius:9px;background:#f4efe8}
+.sk-gallery-image{position:relative;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;cursor:zoom-in;isolation:isolate}
+.sk-gallery-image>img{display:block;width:100%;height:100%;max-height:none!important;object-fit:contain!important;transform:scale(1);transition:transform .32s ease;user-select:none;-webkit-user-drag:none;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.sk-gallery-image.is-magnified>img{transform:scale(2.2);transition:transform .18s ease}}
+.sk-zoom-cue{position:absolute;right:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:8px;padding:9px 12px;color:#543326;background:#fffdf8;border:1px solid #dacbbb;border-radius:7px;box-shadow:0 3px 12px #30201518;font-size:12px;font-weight:700}
+.sk-gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);background:#fffaf4;color:#573729;border:1px solid #d9c9b8;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;box-shadow:0 2px 9px #0002;z-index:2}.sk-gallery-arrow.previous{left:10px}.sk-gallery-arrow.next{right:10px}
+.sk-gallery-count{position:absolute;left:12px;bottom:12px;border-radius:20px;background:#3b2f2ae0;color:#fff;font-size:12px;padding:6px 10px}
+.sk-gallery-thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px;justify-content:center}
+.sk-gallery-thumbs button{width:70px;height:84px;flex:0 0 auto;border:1px solid #d0c3b4;border-radius:7px;overflow:hidden;background:#f4efe8;padding:3px}.sk-gallery-thumbs button[aria-pressed=true]{border:2px solid #7a3e2d;box-shadow:0 0 0 1px #7a3e2d}.sk-gallery-thumbs img{width:100%;height:100%;object-fit:cover}
+.sk-gallery-caption{font-size:12px;color:#6a5c50;padding:1px}
+.sk-zoom-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#100e0c;color:#fcf6ec;overflow:hidden;z-index:10000}
+.sk-zoom-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.sk-zoom-dialog::backdrop{background:#100e0c}
+.sk-zoom-top,.sk-zoom-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#201914;padding:16px clamp(16px,3vw,38px);border-bottom:1px solid #544439;color:#fff}
+.sk-zoom-top span{font-size:10px;color:#cbb398;letter-spacing:.15em;font-weight:700}
+.sk-zoom-top h2{margin:2px 0 0;font-size:clamp(15px,2.3vw,24px);line-height:1.25;font-weight:600;color:#fff}
+.sk-zoom-stage{min-height:0;height:100%;width:100%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#302723,#14100e 72%);touch-action:none;user-select:none;cursor:default}
+.sk-zoom-stage.can-pan{cursor:grab}.sk-zoom-stage.can-pan:active{cursor:grabbing}
+.sk-zoom-stage img{display:block;width:100%;height:100%;max-height:none!important;object-fit:contain;pointer-events:none;transform-origin:center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.sk-zoom-bottom{border-top:1px solid #544439;border-bottom:0;flex-wrap:wrap;justify-content:center;min-height:72px}
+.sk-zoom-bottom p{font-size:12px;color:#d3c4b7;line-height:1.4!important}
+.sk-zoom-tools{display:flex;align-items:center;gap:8px;color:#fff;justify-content:center}
+.sk-zoom-tools output,.sk-zoom-tools span{min-width:54px;font-size:14px;font-weight:700;text-align:center}
+.sk-zoom-control{width:42px;height:42px;display:grid;place-items:center;color:#fff;background:#3c3028;border:1px solid #695544;border-radius:7px;cursor:pointer}
+.sk-zoom-control:disabled{opacity:.4;cursor:default}.sk-zoom-control:not(:disabled):hover{background:#6c4434}
+.sk-zoom-empty{display:grid;place-items:center;min-height:300px;color:#6a5c50;background:#f4efe8}
+@media(max-width:600px){.sk-gallery-caption{font-size:11px}.sk-gallery-image{aspect-ratio:1}.sk-zoom-top,.sk-zoom-bottom{padding:10px 12px;gap:8px}.sk-zoom-bottom p{font-size:11px;text-align:center;flex-basis:100%;order:3}.sk-zoom-control{width:40px;height:40px}.sk-gallery-thumbs button{height:65px;width:55px}}
+@media(prefers-reduced-motion:reduce){.sk-gallery-image>img{transition:none}}
+/* The fullscreen dialog also opens from inside the quick-view dialog. */
+.sk-zoom-dialog .sk-zoom-top h2{margin:2px 0 0;color:#fff;font-size:clamp(15px,2.3vw,24px);font-weight:600}
+.sk-zoom-dialog .sk-zoom-bottom p{color:#d3c4b7}
+.sk-zoom-stage img{min-width:0;min-height:0}

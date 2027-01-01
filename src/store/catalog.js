@@ -1,4 +1,6 @@
 import { productData } from "../client/components/ProductData/index.jsx";
+import { previewProducts } from "./previewProducts";
+import { referenceProducts } from "./referenceProducts";
 
 // Static storefront data recovered from the original public homepage.
 // These are preview products, not verified inventory or offers.
@@ -29,17 +31,24 @@ const aliases = {
 export const slugify = (value = "") => String(value).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const categorySlug = (value = "") => aliases[slugify(value)] || slugify(value);
 export const getCategory = (slug) => categories.find(c => c.slug === categorySlug(slug || ""));
-export const products = productData.map((p) => {
+const fashionNames = [
+  "Floral Heritage Fashion Edit", "Pastel Green & Pink Fashion Edit", "Festive Three-piece Fashion Edit",
+  "Embroidered Kurta Collection", "Blue Printed Long Kurta", "Botanical Print Scarf",
+  "Floral Printed Shawl", "Dark Floral Printed Kurta", "Golden Heritage Waistcoat",
+  "Purple Panjabi", "Striped Panjabi", "Olive Patterned Waistcoat", "Blue Floral Panjabi",
+  "Magenta Panjabi", "Rust Patterned Panjabi", "Ivory Embroidered Panjabi",
+];
+export const products = [...productData.map((p) => {
   const price = Number(String(p.price).replace(/,/g, ""));
   return {
     id: String(p.id), _id: String(p.id),
-    name: price > 0 ? p.name : `Heritage collection • ${p.id}`,
+    name: fashionNames[p.id - 1] || p.name,
     brand: p.brand, price: price > 0 ? price : null,
-    category: "fashion", image: `/Product${p.id}.webp`, imageURL: `/Product${p.id}.webp`,
+    category: "fashion", sizes: [6,7].includes(p.id) ? ["Standard"] : ["Standard","S","M","L","XL"], image: `/Product${p.id}.webp`, imageURL: `/Product${p.id}.webp`,
     description: "An item from Shilpo Kotha’s original heritage-fashion showcase. Material, measurements, availability and final pricing will be confirmed when the live catalogue is connected.",
     preview: true,
   };
-});
+}), ...referenceProducts, ...previewProducts];
 export const getProduct = (id) => products.find(p => p.id === String(id));
 export const formatPrice = (price) => Number.isFinite(price) && price > 0 ? `৳${price.toLocaleString("en-BD")}` : "Price on request";
 export const filterProducts = ({ category = "", query = "", sort = "featured", pricedOnly = false } = {}) => {
