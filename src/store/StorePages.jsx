@@ -24,7 +24,7 @@ export function PageMeta({ title, description, noindex = false }) {
     setMeta("robots", noindex ? "noindex,follow" : "index,follow");
     let el = document.querySelector('link[rel="canonical"]');
     if (!el) { el = document.createElement("link"); el.rel = "canonical"; document.head.append(el); }
-    el.href = window.location.origin + pathname;
+    el.href = new URL(pathname, "https://shilpokotha.vercel.app").href;
   }, [title, description, pathname, noindex]);
   return null;
 }

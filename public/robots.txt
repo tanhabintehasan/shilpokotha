@@ -6,4 +6,4 @@ Disallow: /wishlist
 Disallow: /compare
 Disallow: /adminlogin
 Disallow: /admindashboard
-Sitemap: https://shilpokotha-project.vercel.app/sitemap.xml
+Sitemap: https://shilpokotha.vercel.app/sitemap.xml

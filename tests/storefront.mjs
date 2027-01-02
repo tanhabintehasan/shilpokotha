@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createServer } from "vite";
 import React from "react";
 import { renderToString } from "react-dom/server";
@@ -49,10 +49,28 @@ try {
   const paths = [
     ["/","Bangladeshi Handcrafted Fashion"],["/shop","Shop all collections"],["/shop?q=Panjabi","Search results"],["/category/bags","Craft Bags"],["/products/traditional","Saree"],["/category/footwear/traditional","Footwear"],["/product/1","Floral Heritage Fashion Edit"],["/product/jute-tote","Open zoom gallery for Natural Jute Tote"],["/product/aarong-jute","View original Aarong listing"],["/product/tan-sandals","EU 39"],["/product/9","Price on request"],["/product/missing","Product not found"],["/cart","Shopping cart"],["/wishlist","Saved items"],["/compare","Compare pieces"],["/checkout","Checkout preview"],["/order-tracking","Order tracking"],["/login","Your account"],["/myaccount","Your account"],["/blog","Our tradition"],["/blog/jamdani","Jamdani: Weaving Threads of Heritage"],["/help-center","Help centre"],["/about","About Shilpo Kotha"],["/contact","Contact"],["/shipping-returns","Shipping"],["/privacy","Privacy"],["/terms","Store terms"],["/unknown-page","Page not found"]
   ];
+  // Every canonical category link and the historical /products/ alias must
+  // render actual catalogue items, including the reported footwear deep link.
+  for (const category of categories) {
+    const first = filterProducts({category:category.slug})[0];
+    for (const prefix of ["/category/", "/products/"]) {
+      paths.push([prefix+category.slug, 'href="/product/'+first.id+'"']);
+    }
+  }
+  paths.push(["/category/footwear?sort=price-low", 'href="/product/tan-sandals"']);
+  const canonicalOrigin = "https://shilpokotha.vercel.app";
+  const sitemap = readFileSync("public/sitemap.xml","utf8");
+  const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]);
+  assert.ok(locations.length > 0);
+  for (const location of locations) assert.equal(new URL(location).origin,canonicalOrigin);
+  for (const {slug} of categories) assert.ok(locations.includes(canonicalOrigin+"/category/"+slug));
+  assert.ok(readFileSync("public/robots.txt","utf8").includes("Sitemap: "+canonicalOrigin+"/sitemap.xml"));
+  assert.ok(readFileSync("index.html","utf8").includes(canonicalOrigin+"/bannerimg.png"));
   for(const [path,needle] of paths){
     console.log("Testing",path);
     const html=renderToString(React.createElement(MemoryRouter,{initialEntries:[path]},React.createElement(Storefront)));
     assert.ok(html.includes(needle),path+" missing "+needle);
+    if (path.startsWith("/category/") || path.startsWith("/products/")) assert.ok(!html.includes("Page not found"),path+" rendered not-found");
     console.log("PASS",path);
   }
   console.log("PASS catalogue filters, price sorting, unpriced items, cart quantity limits, variants, persistence and route rendering");
